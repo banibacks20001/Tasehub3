@@ -1,9 +1,9 @@
-local Rayfield = loadstring(game:HttpGet("https://sirius.menu/rayfield"))()
+local WindUI = loadstring(game:HttpGet("https://github.com/Footagesus/WindUI/releases/latest/download/main.lua"))()
 
-local Window = Rayfield:CreateWindow({
-Name = "Tase Hub",
-LoadingTitle = "Tase Hub",
-LoadingSubtitle = "by banibacks",
+local Window = WindUI:CreateWindow({
+    Title = "Tase Hub",
+    Author = "by banibacks"
+})
 ConfigurationSaving = {Enabled = false}
 })
 
@@ -574,50 +574,58 @@ Circle.Filled = false
 
 -- TABS
 
-local CombatTab = Window:CreateTab("Combat")
-local MoveTab = Window:CreateTab("Movement")
-local VisualTab = Window:CreateTab("Visuals")
+local CombatTab = Window:Tab({
+    Title = "Combat"
+})
+local MoveTab = Window:Tab({
+    Title = "Movement"
+})
+local VisualTab = Window:Tab({
+    Title = "Visuals"
+})
 
-CombatTab:CreateToggle({
-Name = "Aimbot",
-CurrentValue = false,
-Callback = function(v)
+CombatTab:Toggle({
+Title = "Aimbot",
+Default = false,
+callback = function(v)
 Aimbot = v
 Circle.Visible = v
 end
 })
 
-CombatTab:CreateSlider({
-Name = "Aim FOV",
-Range = {50,500},
-Increment = 10,
-CurrentValue = 150,
+CombatTab:Slider({
+Title = "Aim FOV",
+Value = {
+    Min = 50,
+    Max = 500,
+    Default = 50 
+},
+Step = 10,
 Callback = function(v)
-AimFOV = v
+    AimFOV = v
 end
 })
 
-CombatTab:CreateToggle({
-Name = "Team Check",
-CurrentValue = false,
+CombatTab:Toggle({
+Title = "Team Check",
+Value = false,
 Callback = function(v)
 TeamCheck = v
 end
 })
 
-MoveTab:CreateSlider({
-Name = "SpeedHack",
-Range = {16,120},
-Increment = 2,
-CurrentValue = 16,
+MoveTab:Slider({
+Title = "SpeedHack",
+Value = {Min = 16, Max = 120, Default = 16},
+Step = 2,
 Callback = function(v)
 SpeedValue = v
 end
 })
 
-MoveTab:CreateToggle({
-Name = "Infinite Jump",
-CurrentValue = false,
+MoveTab:Toggle({
+Title = "Infinite Jump",
+Value = false,
 Callback = function(v)
 InfJump = v
 end
@@ -625,9 +633,9 @@ end
 
 -- NEW FLY TOGGLE
 
-MoveTab:CreateToggle({
-Name = "Fly",
-CurrentValue = false,
+MoveTab:Toggle({
+Title = "Fly",
+Value = false,
 Callback = function(v)
 Fly = v
 
@@ -639,9 +647,9 @@ end
 
 })
 
-VisualTab:CreateToggle({
-Name = "Player ESP",
-CurrentValue = false,
+VisualTab:Toggle({
+Title = "Player ESP",
+Value = false,
 Callback = function(v)
 ESP = v
 end
@@ -649,9 +657,9 @@ end
 
 -- NEW SKELETON ESP TOGGLE
 
-VisualTab:CreateToggle({
-Name = "Skeleton ESP",
-CurrentValue = false,
+VisualTab:Toggle({
+Title = "Skeleton ESP",
+Value = false,
 Callback = function(v)
 SkeletonESP = v
 
@@ -664,17 +672,17 @@ end
 
 })
 
-VisualTab:CreateToggle({
-Name = "Tracers",
-CurrentValue = false,
+VisualTab:Toggle({
+Title = "Tracers",
+Value = false,
 Callback = function(v)
 Tracers = v
 end
 })
 
-VisualTab:CreateToggle({
-Name = "Name Tags",
-CurrentValue = false,
+VisualTab:Toggle({
+Title = "Name Tags",
+Value = false,
 Callback = function(v)
 NameTags = v
 
@@ -687,8 +695,8 @@ end
 
 })
 
-VisualTab:CreateButton({
-Name = "FPS Boost",
+VisualTab:Button({
+Title = "FPS Boost",
 Callback = function()
 for _,v in pairs(workspace:GetDescendants()) do
 if v:IsA("BasePart") then
