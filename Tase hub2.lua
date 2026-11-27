@@ -918,4 +918,122 @@ for _,player in pairs(Players:GetPlayers()) do
             end  
 
         elseif tagData then  
-            RemoveNameTag(playe
+            RemoveNameTag(player,character)  
+            end  
+
+        elseif tagData then  
+            RemoveNameTag(player)
+            end
+        end
+    end
+end)
+
+-- NAME TAG SCALE AND HP
+
+RunService.RenderStepped:Connect(function()
+    Camera = workspace.CurrentCamera
+    if not Camera then return end
+
+    for player,data in pairs(activeTags) do
+        if data.gui.Parent and data.head.Parent then
+
+            data.update()
+
+            local distance = (
+                Camera.CFrame.Position-data.head.Position
+            ).Magnitude
+
+            local alpha = math.clamp(
+                (distance-15)/145,
+                0,1
+            )
+
+            data.scale.Scale =
+                0.85+((1-alpha)*0.3)
+        else
+            RemoveNameTag(player)
+        end
+    end
+end)
+
+-- CLEANUP
+
+-- FLY SCREEN CONTROLS
+local FlyGui = Instance.new("ScreenGui")
+FlyGui.Name = "TaseFlyControls"
+FlyGui.ResetOnSpawn = false
+FlyGui.IgnoreGuiInset = true
+FlyGui.DisplayOrder = 100
+FlyGui.Enabled = false
+FlyGui.Parent = LocalPlayer:WaitForChild("PlayerGui")
+
+local function CreateFlyButton(symbol, y)
+    local button = Instance.new("TextButton")
+    button.Size = UDim2.fromOffset(58, 58)
+    button.Position = UDim2.new(1, -82, 0.5, y)
+    button.BackgroundColor3 = Color3.fromRGB(25, 25, 35)
+    button.BackgroundTransparency = 0.25
+    button.BorderSizePixel = 0
+    button.Text = symbol
+    button.TextColor3 = Color3.fromRGB(255, 255, 255)
+    button.TextSize = 38
+    button.Font = Enum.Font.GothamBold
+    button.AutoButtonColor = true
+    button.Parent = FlyGui
+
+    local corner = Instance.new("UICorner")
+    corner.CornerRadius = UDim.new(0, 16)
+    corner.Parent = button
+
+    return button
+end
+
+local UpButton = CreateFlyButton("↑", -68)
+local DownButton = CreateFlyButton("↓", 8)
+
+local function SetFlyButton(button, value)
+    button.InputBegan:Connect(function(input)
+        if input.UserInputType == Enum.UserInputType.Touch
+        or input.UserInputType == Enum.UserInputType.MouseButton1 then
+            value(true)
+        end
+    end)
+
+    button.InputEnded:Connect(function(input)
+        if input.UserInputType == Enum.UserInputType.Touch
+        or input.UserInputType == Enum.UserInputType.MouseButton1 then
+            value(false)
+        end
+    end)
+end
+
+SetFlyButton(UpButton, function(v)
+    FlyUp = v
+end)
+
+SetFlyButton(DownButton, function(v)
+    FlyDown = v
+end)
+
+UIS.InputEnded:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.Touch
+    or input.UserInputType == Enum.UserInputType.MouseButton1 then
+        FlyUp = false
+        FlyDown = false
+    end
+end)
+
+RunService.RenderStepped:Connect(function()
+    FlyGui.Enabled = Fly
+
+    if not Fly then
+        FlyUp = false
+        FlyDown = false
+    end
+end)
+
+Players.PlayerRemoving:Connect(function(player)
+    RemoveNameTag(player)
+    RemoveESP(player)
+    RemoveSkeleton(player)
+end)
