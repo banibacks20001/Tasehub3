@@ -4,8 +4,6 @@ local Window = WindUI:CreateWindow({
     Title = "Tase Hub",
     Author = "by banibacks"
 })
-ConfigurationSaving = {Enabled = false}
-})
 
 local Players = game:GetService("Players")
 local UIS = game:GetService("UserInputService")
@@ -586,8 +584,8 @@ local VisualTab = Window:Tab({
 
 CombatTab:Toggle({
 Title = "Aimbot",
-Default = false,
-callback = function(v)
+Value = false,
+Callback = function(v)
 Aimbot = v
 Circle.Visible = v
 end
